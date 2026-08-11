@@ -1,0 +1,42 @@
+<svg width="100%" viewBox="0 0 680 420" role="img" xmlns="http://www.w3.org/2000/svg"><title>Loki holding the timelines</title><desc>A dark scene: a figure in green strains on a golden throne, gripping bundles of glowing green timeline threads that radiate out to every edge of the frame.</desc>
+<rect x="0" y="0" width="680" height="420" fill="#0b1120"/>
+<path d="M0 340 L60 300 L130 335 L200 295 L260 330 L340 305 L420 335 L500 298 L570 330 L640 302 L680 325 L680 420 L0 420 Z" fill="#101828"/>
+<path d="M0 375 L80 345 L170 372 L280 350 L400 374 L520 348 L620 370 L680 355 L680 420 L0 420 Z" fill="#0d1422"/>
+<g stroke-linecap="round" fill="none">
+<g stroke="#123527" stroke-width="5" opacity="0.8">
+<path d="M258 216 C170 190 80 150 0 96"/><path d="M258 216 C160 210 70 200 0 190"/><path d="M258 220 C170 245 80 268 0 300"/>
+<path d="M422 216 C510 190 600 150 680 96"/><path d="M422 216 C520 210 610 200 680 190"/><path d="M422 220 C510 245 600 268 680 300"/>
+<path d="M330 150 C300 100 260 50 210 0"/><path d="M350 150 C380 100 420 50 470 0"/>
+</g>
+<g stroke="#1e6b45" stroke-width="3">
+<path d="M258 214 C180 170 90 110 10 40"/><path d="M258 214 C165 185 75 160 0 140"/><path d="M258 218 C175 228 85 235 0 240"/><path d="M258 222 C180 260 90 300 0 350"/><path d="M258 224 C190 275 110 330 40 400"/>
+<path d="M422 214 C500 170 590 110 670 40"/><path d="M422 214 C515 185 605 160 680 140"/><path d="M422 218 C505 228 595 235 680 240"/><path d="M422 222 C500 260 590 300 680 350"/><path d="M422 224 C490 275 570 330 640 400"/>
+<path d="M335 148 C320 95 295 45 265 0"/><path d="M345 148 C360 95 385 45 415 0"/><path d="M340 146 C340 95 340 45 340 0"/>
+</g>
+<g stroke="#3ddc84" stroke-width="1.4" opacity="0.9">
+<path d="M258 212 C175 165 85 105 5 30"/><path d="M258 213 C168 178 78 148 0 118"/><path d="M258 216 C170 218 80 220 0 216"/><path d="M258 220 C178 252 88 288 0 330"/><path d="M258 223 C195 282 125 345 60 410"/>
+<path d="M422 212 C505 165 595 105 675 30"/><path d="M422 213 C512 178 602 148 680 118"/><path d="M422 216 C510 218 600 220 680 216"/><path d="M422 220 C502 252 592 288 680 330"/><path d="M422 223 C485 282 555 345 620 410"/>
+<path d="M332 147 C310 92 282 42 250 0"/><path d="M348 147 C370 92 398 42 430 0"/>
+</g>
+</g>
+<g>
+<path d="M282 180 L268 300 L412 300 L398 180 Z" fill="#151f33"/>
+<path d="M268 300 L262 236 C252 226 240 228 238 242 L244 302 Z" fill="#c9a227"/>
+<path d="M412 300 L418 236 C428 226 440 228 442 242 L436 302 Z" fill="#c9a227"/>
+<rect x="256" y="298" width="168" height="18" rx="3" fill="#a8841c"/>
+<rect x="270" y="316" width="140" height="12" rx="2" fill="#6b5412"/>
+</g>
+<g fill="#1e3d2f">
+<path d="M300 188 C300 178 316 172 340 172 C364 172 380 178 380 188 L376 250 C376 262 366 268 340 268 C314 268 304 262 304 250 Z"/>
+<path d="M304 190 C288 196 272 204 262 212 L252 218 C248 220 250 228 256 226 L268 222 C280 216 296 208 308 202 Z"/>
+<path d="M376 190 C392 196 408 204 418 212 L428 218 C432 220 430 228 424 226 L412 222 C400 216 384 208 372 202 Z"/>
+<path d="M312 266 L306 316 L322 316 L328 270 Z"/>
+<path d="M368 266 L374 316 L358 316 L352 270 Z"/>
+<path d="M302 314 L330 314 L330 322 L298 322 Z"/><path d="M350 314 L378 314 L380 322 L348 322 Z"/>
+</g>
+<circle cx="340" cy="156" r="15" fill="#c9a58f"/>
+<path d="M322 152 C320 136 332 128 340 128 C348 128 360 136 358 152 C358 160 354 166 352 170 L348 158 C346 150 334 150 332 158 L328 170 C326 166 322 160 322 152 Z" fill="#0e1626"/>
+<circle cx="253" cy="216" r="8" fill="#c9a58f"/><circle cx="427" cy="216" r="8" fill="#c9a58f"/>
+<path d="M334 162 L346 162" stroke="#7a6a58" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M330 150 L336 152 M350 150 L344 152" stroke="#0e1626" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>
