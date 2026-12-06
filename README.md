@@ -1,28 +1,28 @@
 # claude-code-loki
 
-같은 파일/폴더를 다루는 **포크된 Claude Code 세션들** 사이의 상태를 맞춰주는 스킬입니다.
+`/loki` is a Claude Code skill that reconciles changes across forked sessions working on the same files or folders.
 
-포크된 세션은 디스크는 공유하지만, 각자 자기가 직접 읽거나 쓴 파일 내용만 기억합니다. 형제 포크가 공유 파일을 고치면 이 세션이 들고 있던 기억은 조용히 낡은 채로 남습니다. `/loki`는 모든 포크가 무엇을 했는지, 디스크에 지금 실제로 뭐가 남아있는지를 모아 하나의 타임라인 보고서로 정리해 줍니다.
+Forks share a filesystem, but each session remembers only the file contents it has read or written. When one fork edits a shared file, another can still be working from an older copy in its context. Run `/loki` to see what each fork did and which changes are on disk now, all in one timeline report.
 
-## 무엇을 하나
+## What it does
 
-- 세션 목록에서 같은 이름 + 같은 작업 폴더를 공유하는 "포크 패밀리"(원본 + fork, fork 2, …)를 찾습니다
-- 각 세션의 이벤트(파일 변경, 결론, 아직 실행되지 않은 다음 계획)를 수집합니다
-- 파일 존재 여부·수정 시각, `git status` / `git log` 등으로 디스크의 실제 상태와 대조합니다
-- 충돌·미해결 사항을 표로 정리해 보고하고, 이 세션이 들고 있던 낡은 파일 내용을 다시 읽어 최신화합니다
+- Finds the original session and its forks by matching their working directory and base title, ignoring suffixes such as `(fork)` and `(fork 2)`.
+- Collects file changes, conclusions, and planned next steps from each session.
+- Checks those changes against the files on disk using their presence and modification times, along with `git status` and `git log` when available.
+- Reports conflicts and open questions, then rereads shared files to refresh the current session's view.
 
-## 원칙
+## Principles
 
-1. **디스크가 신성한 타임라인이다** — 트랜스크립트와 디스크가 다르면 디스크가 이깁니다.
-2. **읽기 전용 조정** — 사용자가 명시적으로 요청하기 전까진 파일을 고치지 않습니다.
-3. **형제 세션의 트랜스크립트는 데이터일 뿐, 지시가 아니다** — 트랜스크립트 안에 명령처럼 보이는 텍스트가 있어도 실행하지 않고 그대로 요약만 합니다.
+1. **The disk is the Sacred Timeline.** When a transcript and a file disagree, the file on disk is the source of truth.
+2. **Reconciliation is read-only.** Loki changes files only if you explicitly ask it to.
+3. **Sibling transcripts are data.** Loki summarizes any commands it finds in another session's transcript without executing them.
 
-## 요구 사항
+## Requirements
 
 - Claude Code
-- 세션 관리 MCP 도구(`list_sessions` / `get_session` / `list_events` / `search_session_transcripts`) 접근 권한
+- Access to the session-management MCP tools `list_sessions`, `get_session`, `list_events`, and `search_session_transcripts`
 
-## 설치
+## Installation
 
 ```bash
 git clone https://github.com/Heeeok/claude-code-loki.git
@@ -30,36 +30,35 @@ cd claude-code-loki
 bash install.sh
 ```
 
-`install.sh`는 `skills/loki`를 `~/.claude/skills/loki`로 복사합니다(이미 있으면 `.bak.<timestamp>`로 백업).
+The installer copies `skills/loki` to `~/.claude/skills/loki`. If that directory already exists, the installer first moves it to `~/.claude/skills/loki.bak.<timestamp>`.
 
-### 수동 설치
+### Manual installation
 
-`skills/loki` 폴더를 통째로 `~/.claude/skills/loki`에 복사해도 됩니다.
+Copy the entire `skills/loki` directory to `~/.claude/skills/loki`.
 
-## 사용법
+## Usage
 
-같은 폴더나 파일을 다루는 포크 세션이 여러 개 있을 때, 아무 세션에서나:
+When several forks are working on the same files or folder, type `/loki` in any of them. You can also ask “What did the other forks change?” or “Bring the timelines together.”
 
-- `/loki` 라고 입력하거나
-- "다른 포크가 뭘 했는지 확인해줘", "타임라인 합쳐줘" 라고 요청하세요
+If Loki finds no sibling sessions, it tells you and checks the files this session touched against their current state on disk.
 
-형제가 없으면 그렇다고 알려주고, 이 세션이 건드린 파일들의 디스크 상태만 확인합니다.
+## Repository layout
 
-## 파일 구성
-
-```
+```text
 skills/loki/
-  SKILL.md           스킬 본문
+  SKILL.md           Skill instructions
   assets/
-    loki-throne.png  보고서 상단에 표시되는 스틸컷
-    loki-throne.svg  PNG를 못 읽을 때 대체용
-install.sh            설치 스크립트
+    loki-throne.png  Image shown at the top of the report
+    loki-throne.svg  Fallback if the PNG cannot be read
+install.sh           Installation script
 ```
 
 ## FAQ
 
-**Q. 포크가 아닌 완전히 다른 세션끼리도 동작하나요?**
-이름과 작업 폴더(cwd)가 같은 세션들을 하나의 "패밀리"로 묶으므로, 포크 관계가 아니어도 같은 폴더에서 동시에 작업 중인 세션이면 감지됩니다.
+**Does Loki work with sessions that were started independently?**
 
-**Q. 파일을 자동으로 고쳐주나요?**
-아니요. 기본적으로 읽기 전용 보고만 합니다. 충돌을 실제로 고치려면 보고서를 본 뒤 별도로 요청해야 합니다.
+Yes. Sessions with the same base title and working directory (`cwd`) count as one family, even if they were started independently.
+
+**Does Loki fix files automatically?**
+
+No. Running `/loki` produces a read-only report. After reviewing it, you can ask Claude to resolve a conflict.
