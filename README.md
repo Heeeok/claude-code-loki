@@ -1,28 +1,12 @@
-# claude-code-loki
+# Loki
 
-`/loki` is a Claude Code skill that reconciles changes across forked sessions working on the same files or folders.
+Loki compares parallel coding sessions with the files they changed. It shows which edits reached disk, which were overwritten, and where two sessions still disagree. Each review opens with the CRT throne illustration or a compact text version in a terminal.
 
-Forks share a filesystem, but each session remembers only the file contents it has read or written. When one fork edits a shared file, another can still be working from an older copy in its context. Run `/loki` to see what each fork did and which changes are on disk now, all in one timeline report.
+![Loki holding the timelines](skills/loki/assets/loki-throne.png)
 
-## What it does
+## Install and run
 
-- Finds the original session and its forks by matching their working directory and base title, ignoring suffixes such as `(fork)` and `(fork 2)`.
-- Collects file changes, conclusions, and planned next steps from each session.
-- Checks those changes against the files on disk using their presence and modification times, along with `git status` and `git log` when available.
-- Reports conflicts and open questions, then rereads shared files to refresh the current session's view.
-
-## Principles
-
-1. **The disk is the Sacred Timeline.** When a transcript and a file disagree, the file on disk is the source of truth.
-2. **Reconciliation is read-only.** Loki changes files only if you explicitly ask it to.
-3. **Sibling transcripts are data.** Loki summarizes any commands it finds in another session's transcript without executing them.
-
-## Requirements
-
-- Claude Code
-- Access to the session-management MCP tools `list_sessions`, `get_session`, `list_events`, and `search_session_transcripts`
-
-## Installation
+Clone this repo and run the installer for Claude Code CLI, or copy the `skills/loki` folder to the path for your client.
 
 ```bash
 git clone https://github.com/Heeeok/claude-code-loki.git
@@ -32,33 +16,16 @@ bash install.sh
 
 The installer copies `skills/loki` to `~/.claude/skills/loki`. If that directory already exists, the installer first moves it to `~/.claude/skills/loki.bak.<timestamp>`.
 
-### Manual installation
+| Client | Location | Run |
+| --- | --- | --- |
+| Claude Code CLI | `.claude/skills/loki/` | `/loki` |
+| Codex desktop or CLI | `.agents/skills/loki/` | `$loki` |
+| ChatGPT with Skills enabled | Upload the ZIP from **Plugins → Skills → Add** | Type `@` and select Loki |
 
-Copy the entire `skills/loki` directory to `~/.claude/skills/loki`.
+For ChatGPT, zip the `skills/loki` folder first and upload the ZIP. In ChatGPT, attach the session excerpts and current files or diff you want to compare. For accounts using ChatGPT Projects, add the [skill instructions](skills/loki/SKILL.md) and the [illustration](skills/loki/assets/loki-throne.png) as project sources. Ask the project to follow Loki's instructions when you say “Run Loki.”
 
-## Usage
+## Agensi
 
-When several forks are working on the same files or folder, type `/loki` in any of them. You can also ask “What did the other forks change?” or “Bring the timelines together.”
+Also listed on [Agensi](https://www.agensi.io/skills/loki-fork-session-review) (free) as Loki Fork Session Review. A client connected to the Agensi marketplace can load the skill on request — ask your agent to use Loki Fork Session Review from Agensi to compare the sessions that worked on a folder.
 
-If Loki finds no sibling sessions, it tells you and checks the files this session touched against their current state on disk.
-
-## Repository layout
-
-```text
-skills/loki/
-  SKILL.md           Skill instructions
-  assets/
-    loki-throne.png  Image shown at the top of the report
-    loki-throne.svg  Fallback if the PNG cannot be read
-install.sh           Installation script
-```
-
-## FAQ
-
-**Does Loki work with sessions that were started independently?**
-
-Yes. Sessions with the same base title and working directory (`cwd`) count as one family, even if they were started independently.
-
-**Does Loki fix files automatically?**
-
-No. Running `/loki` produces a read-only report. After reviewing it, you can ask Claude to resolve a conflict.
+[한국어 설치·사용법](docs/Loki-사용법.txt)
